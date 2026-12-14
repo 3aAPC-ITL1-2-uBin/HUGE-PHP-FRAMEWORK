@@ -22,11 +22,11 @@ class RegisterController extends Controller
      */
     public function index()
     {
-        if (LoginModel::isUserLoggedIn()) {
-            Redirect::home();
-        } else {
+        // if (LoginModel::isUserLoggedIn()) {
+            // Redirect::home();
+        // } else {
             $this->View->render('register/index');
-        }
+        // }
     }
 
     /**
@@ -67,8 +67,8 @@ class RegisterController extends Controller
      * moment the end-user requests the <img .. >
      * Maybe refactor this sometime.
      */
-    public function showCaptcha()
-    {
-        CaptchaModel::generateAndShowCaptcha();
-    }
+    #/ public function showCaptcha()
+    #/ {
+    #/     CaptchaModel::generateAndShowCaptcha();
+    #/ }
 }

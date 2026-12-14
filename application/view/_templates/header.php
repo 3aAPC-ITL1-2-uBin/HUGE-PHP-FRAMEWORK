@@ -69,10 +69,12 @@
                 </ul>
             </li>
             <?php if (Session::get("user_account_type") == 7) : ?>
-                <li <?php if (View::checkForActiveController($filename, "admin")) {
-                    echo ' class="active" ';
-                } ?> >
+                <?php $activeCrtlCheck = View::checkForActiveController($filename, 'admin')? ' class="active" ' : '' ?>
+                <li <?= $activeCrtlCheck ?> >
                     <a href="<?php echo Config::get('URL'); ?>admin/">Admin</a>
+                </li>
+                <li <?= $activeCrtlCheck ?> >
+                    <a href="<?= Config::get('URL') ?>register/">Nutzer registrieren</a>
                 </li>
             <?php endif; ?>
         <?php endif; ?>
