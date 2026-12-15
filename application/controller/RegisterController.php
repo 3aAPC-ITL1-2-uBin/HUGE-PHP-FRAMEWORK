@@ -22,10 +22,12 @@ class RegisterController extends Controller
      */
     public function index()
     {
+        Auth::checkAdminAuthentication();
+        $this->View->render('register/index');
         // if (LoginModel::isUserLoggedIn()) {
             // Redirect::home();
         // } else {
-            $this->View->render('register/index');
+            // $this->View->render('register/index');
         // }
     }
 
@@ -35,6 +37,7 @@ class RegisterController extends Controller
      */
     public function register_action()
     {
+        Auth::checkAdminAuthentication();
         $registration_successful = RegistrationModel::registerNewUser();
 
         if ($registration_successful) {
